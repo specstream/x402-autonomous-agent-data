@@ -1,0 +1,18 @@
+[
+  {"path": "/v1/x402/enrich-company", "usdc": "0.05", "body": {"domain": "notion.com"},
+   "returns": "AI vendors, sub-processor count, trust center, cloud vendors, a sanctions screen and the newest SEC Form D filing"},
+  {"path": "/v1/x402/sanctions-screen", "usdc": "0.05", "body": {"name": "Sovcomflot"},
+   "returns": "matches for a company, vessel or aircraft on OFAC's lists"},
+  {"path": "/v1/x402/subprocessors", "usdc": "0.05", "body": {"domain": "notion.com"},
+   "returns": "the company's published sub-processors and recent additions and removals"},
+  {"path": "/v1/x402/find-companies", "usdc": "0.10", "body": {"query": "SaaS companies using Anthropic"},
+   "returns": "up to 25 companies that match the request"},
+  {"path": "/v1/x402/companies-using", "usdc": "0.10", "body": {"vendor": "Anthropic"},
+   "returns": "up to 25 companies that name the vendor"},
+  {"path": "/v1/x402/commercial-permits", "usdc": "0.10", "body": {"city": "Austin", "min_value_usd": 250000},
+   "returns": "up to 25 commercial building permits"},
+  {"path": "/v1/x402/funded-startups", "usdc": "0.10", "body": {"state": "CA", "industry": "Technology"},
+   "returns": "up to 25 startups with a recent SEC Form D filing"},
+  {"path": "/v1/x402/fda-letters", "usdc": "0.10", "body": {"query": "cardiovascular", "kind": "all"},
+   "returns": "up to 25 FDA warning letters and device decisions"}
+]

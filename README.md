@@ -1,0 +1,65 @@
+# x402 pay per call B2B data for autonomous agents
+
+Eight data calls an agent pays for itself in USDC with [x402](https://docs.x402.org), one call at a time, with no SpecStream account and no API key. Each answer comes from [SpecStream](https://specstream.ai/?src=gh-x402), and each row carries its source URL.
+
+| Call | Body | Price | Returns |
+|---|---|---|---|
+| `POST /v1/x402/enrich-company` | `{"domain": "notion.com"}` | $0.05 | AI vendors, sub-processor count, trust center, cloud vendors, a sanctions screen and the newest SEC Form D filing |
+| `POST /v1/x402/sanctions-screen` | `{"name": "<company, vessel or aircraft>"}` | $0.05 | Matches on OFAC's lists |
+| `POST /v1/x402/subprocessors` | `{"domain": "notion.com"}` | $0.05 | Published sub-processors, with recent additions and removals |
+| `POST /v1/x402/find-companies` | `{"query": "SaaS companies using Anthropic"}` | $0.10 for up to 25 rows | Companies that match the request |
+| `POST /v1/x402/companies-using` | `{"vendor": "Anthropic"}` | $0.10 for up to 25 rows | Companies that name the vendor |
+| `POST /v1/x402/commercial-permits` | `{"city": "Austin", "min_value_usd": 250000}` | $0.10 for up to 25 rows | Commercial building permits |
+| `POST /v1/x402/funded-startups` | `{"state": "CA", "industry": "Technology"}` | $0.10 for up to 25 rows | Startups with a recent SEC Form D filing |
+| `POST /v1/x402/fda-letters` | `{"query": "cardiovascular", "kind": "all"}` | $0.10 for up to 25 rows | FDA warning letters and device decisions |
+
+All on `https://api.specstream.ai`, paid in USDC on Base, Arbitrum or Polygon. The same list is in `endpoints.json`, and for machines at [api.specstream.ai/.well-known/x402](https://api.specstream.ai/.well-known/x402).
+
+## How a call is paid
+
+1. Send the request with no key. It answers `402 Payment Required` with a `PAYMENT-REQUIRED` header: x402's `exact` scheme at the call's fixed price.
+2. Sign it with any x402 v2 client and send the same request again with the payment in `PAYMENT-SIGNATURE`.
+3. The answer comes back with a `PAYMENT-RESPONSE` header naming the transaction.
+
+## See the prices, with no wallet
+
+Nothing is paid. Python needs only the standard library:
+
+```bash
+python python/challenge.py
+npx tsx typescript/challenge.ts
+```
+
+```
+/v1/x402/enrich-company          exact  USDC Base 0.05, Arbitrum 0.05, Polygon 0.05
+/v1/x402/companies-using         exact  USDC Base 0.10, Arbitrum 0.10, Polygon 0.10
+...
+```
+
+## Pay for one call
+
+Both scripts read the price from the 402 first and refuse a call above `MAX_USDC_PER_CALL` (default 0.10), then pay with the x402 client.
+
+```bash
+pip install -r requirements.txt
+export PAYER_KEY=...    # a wallet that holds USDC on Base; keep it out of git
+python python/pay_and_call.py /v1/x402/companies-using '{"vendor": "Anthropic"}'
+
+npm install
+PAYER_KEY=0x... npx tsx typescript/payAndCall.ts /v1/x402/funded-startups '{"state": "CA", "industry": "Technology"}'
+```
+
+## Search and page reads, paid the same way
+
+One web search ($0.007, or $0.002 with `speed=fast`) and one page read ($0.002 a page) are bought the same way on `GET /v1/web-search?q=...` and `POST /v1/extract`. For many calls, an account with a key costs less: $1 per 1,000 fast searches and $0.80 per 1,000 pages, with $2 of credit on sign up and no card.
+
+## More
+
+* Every call, price and payment route, written for agents: [specstream.ai/agents.md](https://specstream.ai/agents.md)
+* The x402 guide: [specstream.ai/x402](https://specstream.ai/x402)
+* The datasets behind these calls: [specstream.ai/data](https://specstream.ai/data)
+* Prices: [specstream.ai/pricing](https://specstream.ai/pricing)
+
+## License
+
+MIT
