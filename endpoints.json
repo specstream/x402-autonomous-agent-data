@@ -1,18 +1,10 @@
 [
-  {"path": "/v1/x402/enrich-company", "usdc": "0.05", "body": {"domain": "notion.com"},
-   "returns": "AI vendors, sub-processor count, trust center, cloud vendors, a sanctions screen and the newest SEC Form D filing"},
-  {"path": "/v1/x402/sanctions-screen", "usdc": "0.05", "body": {"name": "Sovcomflot"},
-   "returns": "matches for a company, vessel or aircraft on OFAC's lists"},
-  {"path": "/v1/x402/subprocessors", "usdc": "0.05", "body": {"domain": "notion.com"},
-   "returns": "the company's published sub-processors and recent additions and removals"},
-  {"path": "/v1/x402/find-companies", "usdc": "0.10", "body": {"query": "SaaS companies using Anthropic"},
-   "returns": "up to 25 companies that match the request"},
-  {"path": "/v1/x402/companies-using", "usdc": "0.10", "body": {"vendor": "Anthropic"},
-   "returns": "up to 25 companies that name the vendor"},
-  {"path": "/v1/x402/commercial-permits", "usdc": "0.10", "body": {"city": "Austin", "min_value_usd": 250000},
-   "returns": "up to 25 commercial building permits"},
-  {"path": "/v1/x402/funded-startups", "usdc": "0.10", "body": {"state": "CA", "industry": "Technology"},
-   "returns": "up to 25 startups with a recent SEC Form D filing"},
-  {"path": "/v1/x402/fda-letters", "usdc": "0.10", "body": {"query": "cardiovascular", "kind": "all"},
-   "returns": "up to 25 FDA warning letters and device decisions"}
+  {"path": "/v1/x402/enrich-company", "usdc": "0.05", "body": {"domain": "notion.com"}, "returns": "One domain in: its AI vendors, sub-processor count, trust center URL, cloud and hosting vendors, a sanctions screen and its newest SEC Form D filing, each with its source URL"},
+  {"path": "/v1/x402/sanctions-screen", "usdc": "0.05", "body": {"name": "Sovcomflot"}, "returns": "Clear, or each match on the OFAC SDN and Consolidated lists with its authority, list, reference ID, regime and official source URL. Entities, vessels and aircraft only"},
+  {"path": "/v1/x402/subprocessors", "usdc": "0.05", "body": {"domain": "notion.com"}, "returns": "Its published trust center sub-processors and recent additions or removals, each with service, processing region, first seen date, status and source URL"},
+  {"path": "/v1/x402/find-companies", "usdc": "0.10", "body": {"query": "SaaS companies using Anthropic"}, "returns": "Companies by the AI and cloud vendors they name as sub-processors, SEC Form D filers, public tenders in Europe, FDA registered device makers and businesses by category and country"},
+  {"path": "/v1/x402/companies-using", "usdc": "0.10", "body": {"vendor": "Anthropic"}, "returns": "Companies using a software, cloud or AI vendor, with domain, website, detection source, authority rank, country and source URL. Optional country filter"},
+  {"path": "/v1/x402/commercial-permits", "usdc": "0.10", "body": {"city": "Austin", "min_value_usd": 250000}, "returns": "Recent $250K+ commercial building permits in a US city, with valuation, issue date, permit number, scope of work, project address, contractor and municipal source URL"},
+  {"path": "/v1/x402/funded-startups", "usdc": "0.10", "body": {"state": "CA", "industry": "Technology"}, "returns": "Recent SEC Form D startup financings by state, industry or minimum amount raised, with company domain, website and EDGAR source URL"},
+  {"path": "/v1/x402/fda-letters", "usdc": "0.10", "body": {"query": "cardiovascular", "kind": "all"}, "returns": "Recent FDA Warning Letters and 510(k) or PMA device clearances by keyword or kind, with company, issuing office, subject, device class, decision date and FDA source URL"}
 ]

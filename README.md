@@ -4,14 +4,14 @@ Eight data calls an agent pays for itself in USDC with [x402](https://docs.x402.
 
 | Call | Body | Price | Returns |
 |---|---|---|---|
-| `POST /v1/x402/enrich-company` | `{"domain": "notion.com"}` | $0.05 | AI vendors, sub-processor count, trust center, cloud vendors, a sanctions screen and the newest SEC Form D filing |
-| `POST /v1/x402/sanctions-screen` | `{"name": "<company, vessel or aircraft>"}` | $0.05 | Matches on OFAC's lists |
-| `POST /v1/x402/subprocessors` | `{"domain": "notion.com"}` | $0.05 | Published sub-processors, with recent additions and removals |
-| `POST /v1/x402/find-companies` | `{"query": "SaaS companies using Anthropic"}` | $0.10 for up to 25 rows | Companies that match the request |
-| `POST /v1/x402/companies-using` | `{"vendor": "Anthropic"}` | $0.10 for up to 25 rows | Companies that name the vendor |
-| `POST /v1/x402/commercial-permits` | `{"city": "Austin", "min_value_usd": 250000}` | $0.10 for up to 25 rows | Commercial building permits |
-| `POST /v1/x402/funded-startups` | `{"state": "CA", "industry": "Technology"}` | $0.10 for up to 25 rows | Startups with a recent SEC Form D filing |
-| `POST /v1/x402/fda-letters` | `{"query": "cardiovascular", "kind": "all"}` | $0.10 for up to 25 rows | FDA warning letters and device decisions |
+| `POST /v1/x402/enrich-company` | `{"domain": "notion.com"}` | $0.05 | One domain in: its AI vendors, sub-processor count, trust center URL, cloud and hosting vendors, a sanctions screen and its newest SEC Form D filing, each with its source URL |
+| `POST /v1/x402/sanctions-screen` | `{"name": "<company, vessel or aircraft>"}` | $0.05 | Clear, or each match on the OFAC SDN and Consolidated lists with its authority, list, reference ID, regime and official source URL. Entities, vessels and aircraft only |
+| `POST /v1/x402/subprocessors` | `{"domain": "notion.com"}` | $0.05 | Its published trust center sub-processors and recent additions or removals, each with service, processing region, first seen date, status and source URL |
+| `POST /v1/x402/find-companies` | `{"query": "SaaS companies using Anthropic"}` | $0.10 for up to 25 rows | Companies by the AI and cloud vendors they name as sub-processors, SEC Form D filers, public tenders in Europe, FDA registered device makers and businesses by category and country |
+| `POST /v1/x402/companies-using` | `{"vendor": "Anthropic"}` | $0.10 for up to 25 rows | Companies using a software, cloud or AI vendor, with domain, website, detection source, authority rank, country and source URL. Optional country filter |
+| `POST /v1/x402/commercial-permits` | `{"city": "Austin", "min_value_usd": 250000}` | $0.10 for up to 25 rows | Recent $250K+ commercial building permits in a US city, with valuation, issue date, permit number, scope of work, project address, contractor and municipal source URL |
+| `POST /v1/x402/funded-startups` | `{"state": "CA", "industry": "Technology"}` | $0.10 for up to 25 rows | Recent SEC Form D startup financings by state, industry or minimum amount raised, with company domain, website and EDGAR source URL |
+| `POST /v1/x402/fda-letters` | `{"query": "cardiovascular", "kind": "all"}` | $0.10 for up to 25 rows | Recent FDA Warning Letters and 510(k) or PMA device clearances by keyword or kind, with company, issuing office, subject, device class, decision date and FDA source URL |
 
 All on `https://api.specstream.ai`, paid in USDC on Base, Arbitrum or Polygon. The same list is in `endpoints.json`, and for machines at [api.specstream.ai/.well-known/x402](https://api.specstream.ai/.well-known/x402).
 
