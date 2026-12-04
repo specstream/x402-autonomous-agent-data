@@ -66,7 +66,7 @@ One web search ($0.007, or $0.002 with `speed=fast`) and one page read ($0.002 a
 * DORA, NIS2 and EU AI Act vendor data: [specstream.ai/dora-api](https://specstream.ai/dora-api), [nis2-vendor-monitoring](https://specstream.ai/nis2-vendor-monitoring), [eu-ai-act-vendor-inventory](https://specstream.ai/eu-ai-act-vendor-inventory)
 * Open datasets with a DOI on Zenodo: [SaaS AI subprocessors and trust center graph 2026](https://zenodo.org/records/24808877), [FDA warning letters, December 2024 to November 2026](https://zenodo.org/records/24814053), [Venture capital, private equity and hedge fund firms (SEC Form ADV)](https://zenodo.org/records/24814044)
 * The x402 manifest: [api.specstream.ai/.well-known/x402](https://api.specstream.ai/.well-known/x402)
-* Monthly plans: Starter $49, Growth $199, Scale $499 and Enterprise from $2,500, each fee paid back as API credit. Every new account starts with $2 of credit, no card: [specstream.ai/pricing](https://specstream.ai/pricing)
+* Monthly plans: Starter $49, Growth $199 and Scale $499, each fee paid back as API credit; Enterprise from $2,500 a month. Every new account starts with $2 of credit, no card: [specstream.ai/pricing](https://specstream.ai/pricing)
 
 ## License
 
